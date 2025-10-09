@@ -1,214 +1,314 @@
 
-    /* ************ Sample image data ************ */
+    /* ---------- SAMPLE DATA (24 IMAGES from Unsplash) ---------- */
     const IMAGES = [
-      {id:1, title:'Misty Mountains', cat:'nature', src:'https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=1'},
-      {id:2, title:'City Lines', cat:'architecture', src:'https://images.unsplash.com/photo-1491553895911-0055eca6402d?q=80&w=1400&auto=format&fit=crop'},
-      {id:3, title:'Serene Lake', cat:'nature', src:'https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1400&auto=format&fit=crop'},
-      {id:4, title:'Abstract Colors', cat:'abstract', src:'https://images.unsplash.com/photo-1469474968028-56623f02e42e?q=80&w=1400&auto=format&fit=crop'},
-      {id:5, title:'Old Alley', cat:'architecture', src:'https://images.unsplash.com/photo-1501594907352-04cda38ebc29?q=80&w=1400&auto=format&fit=crop'},
-      {id:6, title:'Smiling Stranger', cat:'people', src:'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=1400&auto=format&fit=crop'},
-      {id:7, title:'Forest Trail', cat:'nature', src:'https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=1400&auto=format&fit=crop'},
-      {id:8, title:'Modern Bridge', cat:'architecture', src:'https://images.unsplash.com/photo-1491553895911-0055eca6402d?q=80&w=1400&auto=format&fit=crop'},
-      {id:9, title:'Portrait Study', cat:'people', src:'https://images.unsplash.com/photo-1502685104226-ee32379fefbe?q=80&w=1400&auto=format&fit=crop'},
-      {id:10, title:'Color Splash', cat:'abstract', src:'https://images.unsplash.com/photo-1511765224389-37f0e77cf0eb?q=80&w=1400&auto=format&fit=crop'},
-      {id:11, title:'Coastline', cat:'nature', src:'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1400&auto=format&fit=crop'},
-      {id:12, title:'Urban Night', cat:'architecture', src:'https://images.unsplash.com/photo-1499346030926-9a72daac6c63?q=80&w=1400&auto=format&fit=crop'},
+      {id:1,src:'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1600&q=80',title:'Misty Mountains',desc:'Nature • early morning',cat:'nature'},
+      {id:2, src:'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80', title:'Mountain Sunrise', desc:'Nature • early morning', cat:'nature'},
+      {id:3,src:'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1600&q=80',title:'Forest Stream',desc:'Nature • flowing water',cat:'nature'},
+      {id:4,src:'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80',title:'Lake Reflection',desc:'Nature • calm',cat:'nature'},
+
+      {id:5, src:'https://images.unsplash.com/photo-1518176258769-f227c798150e?auto=format&fit=crop&w=1600&q=80', title:'River in Forest', desc:'Nature • tranquil waters', cat:'nature'},
+      {id:6,src:'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1600&q=80',title:'Desert Curve',desc:'Abstract • dunes',cat:'abstract'},
+      {id:7, src:'https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=1600&q=80', title:'Happy Child', desc:'People • playful moment', cat:'people'},
+      {id:8,src:'https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=1600&q=80',title:'Glass Tower',desc:'Architecture • reflections',cat:'architecture'},
+
+      {id:9,src:'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=1600&q=80',title:'Portrait Smile',desc:'People • candid moment',cat:'people'},
+      {id:10,src:'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=1600&q=80',title:'Laugh',desc:'People • joy',cat:'people'},
+      {id:11, src:'https://images.unsplash.com/photo-1505685296765-3a2736de412f?auto=format&fit=crop&w=1600&q=80', title:'Color Explosion', desc:'Abstract • geometric design', cat:'abstract'},
+      {id:12,src:'https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?auto=format&fit=crop&w=1600&q=80',title:'Street Vendor',desc:'People • city life',cat:'people'},
+
+       {id:13,src:'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80',title:'Pattern Play',desc:'Abstract • textures',cat:'abstract'},
+      {id:14,src:'https://images.unsplash.com/photo-1470770903676-69b98201ea1c?auto=format&fit=crop&w=1600&q=80',title:'Abstract Lines',desc:'Abstract • color blocks',cat:'abstract'},
+      {id:15,src:'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1600&q=80',title:'Color Wash',desc:'Abstract • paint',cat:'abstract'},
+      {id:16,src:'https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1600&q=80',title:'Smoke & Light',desc:'Abstract • atmosphere',cat:'abstract'},
+
+      {id:17,src:'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1600&q=80',title:'Mountain Mirror',desc:'Nature • high peaks',cat:'nature'},
+      {id:18,src:'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1600&q=80',title:'Coastal Cliffs',desc:'Nature • seaside',cat:'nature'},
+      {id:19,src:'https://images.unsplash.com/photo-1491553895911-0055eca6402d?auto=format&fit=crop&w=1600&q=80',title:'Autumn Path',desc:'Nature • foliage',cat:'nature'},
+      {id:20, src:'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80', title:'Sunset Valley', desc:'Nature • golden hour', cat:'nature'},
+
+
+    
+      {id:21, src:'https://images.unsplash.com/photo-1523413651479-597eb2da0ad6?auto=format&fit=crop&w=1600&q=80', title:'Urban Angles', desc:'Architecture • city geometry', cat:'architecture'},
+      {id:22,src:'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1600&q=80',title:'Rooftop City',desc:'Architecture • skyline',cat:'architecture'},
+      {id:23,src:'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1600&q=80',title:'Eyes',desc:'People • portrait',cat:'people'},
+      {id:24, src:'https://images.unsplash.com/photo-1491553895911-0055eca6402d?auto=format&fit=crop&w=1600&q=80', title:'Modern Facade', desc:'Architecture • sleek design', cat:'architecture'}
+
     ];
 
-    /* State */
-    let currentIndex = 0;
-    let visibleItems = [];
-    let captionsOn = true;
-    let activeEffect = 'none';
+    /* ---------- STATE ---------- */
+    let currentEffect = 'none';
+    let showCaptions = true;
+    let activeFilter = 'all';
+    let filteredList = IMAGES.slice();
+    let currIndex = 0;
 
+    /* ---------- ELEMENTS ---------- */
     const gallery = document.getElementById('gallery');
     const visibleCount = document.getElementById('visibleCount');
-    const lightbox = document.getElementById('lightbox');
+    const shuffleBtn = document.getElementById('shuffleBtn');
+    const toggleCaptions = document.getElementById('toggleCaptions');
+    const resetFilter = document.getElementById('resetFilter');
+
+    const lb = document.getElementById('lightbox');
     const lbImageWrap = document.getElementById('lbImageWrap');
     const lbTitle = document.getElementById('lbTitle');
     const lbDesc = document.getElementById('lbDesc');
-    const lbClose = document.getElementById('lbClose');
     const lbPrev = document.getElementById('lbPrev');
     const lbNext = document.getElementById('lbNext');
+    const lbClose = document.getElementById('lbClose');
 
-    /* Render gallery */
-    function renderGallery(items){
+    /* ---------- INIT ---------- */
+    function renderGallery(list){
       gallery.innerHTML = '';
-      items.forEach((it, idx) => {
-        const fig = document.createElement('figure');
-        fig.className = 'card-figure';
-        fig.setAttribute('tabindex','0');
-        fig.dataset.index = idx;
-        fig.dataset.id = it.id;
-        fig.dataset.category = it.cat;
+      list.forEach((it, i)=>{
+        const card = document.createElement('div');
+        card.className = 'card-figure';
+        card.setAttribute('tabindex','0');
+        card.dataset.index = i;
+        card.dataset.cat = it.cat;
 
-        // image
-        const img = document.createElement('img');
-        img.loading = 'lazy';
-        img.src = it.src;
-        img.alt = it.title;
+        card.innerHTML = `
+          <div style="position:relative;height:100%">
+            <img loading="lazy" src="${it.src}" alt="${it.title}">
+            <div class="shimmer"></div>
+            ${showCaptions?`<div class="caption-badge">${it.cat.toUpperCase()}</div>`:``}
+            <div class="overlay">
+              <div class="meta">
+                <h6>${it.title}</h6>
+                <p>${it.desc}</p>
+              </div>
+            </div>
+          </div>`;
 
-        // overlay meta
-        const overlay = document.createElement('div');
-        overlay.className = 'overlay';
-        overlay.innerHTML = `<div class=\"meta\"><h6>${escapeHtml(it.title)}</h6><p>${escapeHtml(it.cat)}</p></div>`;
+        // event open lightbox
+        card.addEventListener('click', ()=>openLightbox(i, list));
+        card.addEventListener('keydown', (e)=>{ if(e.key==='Enter') openLightbox(i,list); });
 
-        fig.appendChild(img);
-        if (captionsOn) fig.appendChild(overlay);
-
-        // click -> open lightbox
-        fig.addEventListener('click', () => openLightbox(idx));
-        fig.addEventListener('keydown', (e) => { if(e.key==='Enter') openLightbox(idx); });
-
-        gallery.appendChild(fig);
+        gallery.appendChild(card);
       });
 
-      visibleCount.textContent = items.length;
-
-      // apply effect classes and animate in
-      applyEffectClass(activeEffect);
-      gsap.fromTo(Array.from(gallery.children), {y:20, opacity:0, scale:0.98},{y:0, opacity:1, scale:1, stagger:0.06, ease:'power3.out', duration:0.6});
+      applyEffect(currentEffect);
+      animateIn();
+      updateCount();
+      attachHoverTilt();
+      checkImageErrors();
     }
 
-    function escapeHtml(s){ return (s+'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#39;"})[c]); }
+    function updateCount(){
+      visibleCount.textContent = gallery.children.length;
+      // quick pop animation
+      gsap.fromTo(visibleCount,{scale:0.9,opacity:0.6},{scale:1,opacity:1,duration:0.5,ease:'elastic.out(1,0.6)'});
+    }
 
-    /* Initial filter = all */
-    visibleItems = IMAGES.slice();
-    renderGallery(visibleItems);
+    /* ---------- ANIMATION ---------- */
+    function animateIn(){
+      gsap.from('.card-figure',{y:20,opacity:0,stagger:0.06,duration:0.6,ease:'power3.out',overwrite:true});
+    }
 
-    /* Category filtering */
-    document.querySelectorAll('[data-filter]').forEach(btn => {
-      btn.addEventListener('click', (e)=>{
-        const filter = btn.dataset.filter;
+    function attachHoverTilt(){
+      // remove previous listeners
+      document.querySelectorAll('.card-figure').forEach(el=>{
+        el.onmousemove = null; el.onmouseleave = null;
+
+        el.onmousemove = (e)=>{
+          const r = el.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width;
+          const py = (e.clientY - r.top) / r.height;
+          const rx = (py - 0.5) * 6; // tilt
+          const ry = (px - 0.5) * -8;
+          gsap.to(el,{rotationX:rx,rotationY:ry,scale:1.02,duration:0.4,ease:'power3.out'});
+        };
+        el.onmouseleave = ()=> gsap.to(el,{rotationX:0,rotationY:0,scale:1,duration:0.6,ease:'elastic.out(1,0.6)'});
+      });
+    }
+
+    /* ---------- FILTERS & EFFECTS ---------- */
+    document.querySelectorAll('[data-filter]').forEach(btn=>{
+      btn.addEventListener('click',(e)=>{
         document.querySelectorAll('[data-filter]').forEach(b=>b.classList.remove('active'));
         btn.classList.add('active');
-        if(filter === 'all'){ visibleItems = IMAGES.slice(); }
-        else { visibleItems = IMAGES.filter(x=> x.cat === filter); }
-        renderGallery(visibleItems);
+        activeFilter = btn.dataset.filter;
+        applyFilter();
       });
     });
 
-    // effect buttons
-    document.querySelectorAll('[data-effect]').forEach(btn=>{
-      btn.addEventListener('click', ()=>{
-        document.querySelectorAll('[data-effect]').forEach(b=>b.classList.remove('active'));
-        btn.classList.add('active');
-        activeEffect = btn.dataset.effect;
-        applyEffectClass(activeEffect);
+    document.querySelectorAll('[data-effect]').forEach(b=>{
+      b.addEventListener('click',()=>{
+        document.querySelectorAll('[data-effect]').forEach(x=>x.classList.remove('active'));
+        b.classList.add('active');
+        currentEffect = b.dataset.effect;
+        applyEffect(currentEffect);
       });
     });
 
-    function applyEffectClass(effect){
-      gallery.querySelectorAll('.card-figure img').forEach(img=>{
-        img.style.filter = '';
-        img.style.mixBlendMode = '';
-        if(effect === 'bw') img.style.filter = 'grayscale(100%) contrast(1.05)';
-        if(effect === 'warm') img.style.filter = 'sepia(0.18) saturate(1.15) contrast(1.02)';
-        if(effect === 'cool') img.style.filter = 'saturate(0.95) hue-rotate(200deg)';
-      });
+    function applyFilter(){
+      if(activeFilter==='all') filteredList = IMAGES.slice();
+      else filteredList = IMAGES.filter(i=>i.cat===activeFilter);
+      renderGallery(filteredList);
     }
 
-    // toggle captions
-    document.getElementById('toggleCaptions').addEventListener('click', (e)=>{
-      captionsOn = !captionsOn; renderGallery(visibleItems);
-    });
-
-    document.getElementById('resetFilter').addEventListener('click', ()=>{
-      document.querySelector('[data-filter="all"]').click();
-    });
-
-    // shuffle
-    document.getElementById('shuffleBtn').addEventListener('click', ()=>{
-      visibleItems = shuffleArray(visibleItems.slice()); renderGallery(visibleItems);
-    });
-
-    function shuffleArray(a){
-      for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a;
+    function applyEffect(effect){
+      gallery.classList.remove('effect-bw','effect-warm','effect-cool');
+      if(effect==='bw') gallery.classList.add('effect-bw');
+      if(effect==='warm') gallery.classList.add('effect-warm');
+      if(effect==='cool') gallery.classList.add('effect-cool');
     }
 
-    /* Lightbox functions */
-    function openLightbox(idx){
-      currentIndex = idx;
-      const item = visibleItems[currentIndex];
-      if(!item) return;
-      lbTitle.textContent = item.title;
-      lbDesc.textContent = item.cat;
+    /* ---------- SHUFFLE ---------- */
+    shuffleBtn.addEventListener('click', ()=>{
+      // simple Fisher-Yates
+      for(let i=filteredList.length-1;i>0;i--){
+        const j = Math.floor(Math.random()*(i+1));
+        [filteredList[i],filteredList[j]] = [filteredList[j],filteredList[i]];
+      }
+      // playful tilt + scatter animation
+      gsap.to('.card-figure',{rotation:()=>Math.random()*12-6,x:()=>Math.random()*20-10,y:()=>Math.random()*18-9,duration:0.6,stagger:0.02,ease:'power2.out'});
+      setTimeout(()=>renderGallery(filteredList),420);
+    });
 
+    /* ---------- CAPTIONS & RESET ---------- */
+    toggleCaptions.addEventListener('click',(e)=>{ e.preventDefault(); showCaptions = !showCaptions; renderGallery(filteredList); });
+    resetFilter.addEventListener('click',(e)=>{ e.preventDefault(); document.querySelector('[data-filter="all"]').click(); document.querySelector('[data-effect="none"]').click(); });
+
+    /* ---------- LIGHTBOX ---------- */
+    function openLightbox(index, list){
+      currIndex = index;
+      const item = list[index];
       lbImageWrap.innerHTML = '';
       const img = document.createElement('img'); img.src = item.src; img.alt = item.title;
       lbImageWrap.appendChild(img);
+      lbTitle.textContent = item.title; lbDesc.textContent = item.desc + ' • ' + item.cat;
+      lb.classList.add('open'); lb.setAttribute('aria-hidden','false');
+      // animate open
+      gsap.fromTo('.lightbox-inner',{y:20,opacity:0},{y:0,opacity:1,duration:0.45,ease:'power3.out'});
 
-      // gsap animation on open
-      lightbox.classList.add('open');
-      lightbox.setAttribute('aria-hidden','false');
-      gsap.fromTo('.lightbox-img', {scale:0.96, opacity:0},{scale:1, opacity:1, duration:0.45, ease:'expo.out'});
-      gsap.fromTo(lbImageWrap.querySelector('img'), {y:30, opacity:0},{y:0, opacity:1, duration:0.6, ease:'power3.out'});
-
-      // prefetch next image -- create an Image object
-      const nextItem = visibleItems[(currentIndex+1)%visibleItems.length];
-      if(nextItem){ const p = new Image(); p.src = nextItem.src; }
+      // keyboard focus
+      document.addEventListener('keydown', lbKeyHandler);
     }
 
     function closeLightbox(){
-      gsap.to('.lightbox-img', {scale:0.98, opacity:0, duration:0.25, ease:'power2.in', onComplete: ()=>{
-        lightbox.classList.remove('open');
-        lightbox.setAttribute('aria-hidden','true');
-        lbImageWrap.innerHTML = '';
-      }});
+      lb.classList.remove('open'); lb.setAttribute('aria-hidden','true');
+      document.removeEventListener('keydown', lbKeyHandler);
     }
 
-    function showPrev(){ currentIndex = (currentIndex-1 + visibleItems.length) % visibleItems.length; openLightbox(currentIndex); }
-    function showNext(){ currentIndex = (currentIndex+1) % visibleItems.length; openLightbox(currentIndex); }
+    function lbKeyHandler(e){
+      if(e.key==='Escape') closeLightbox();
+      if(e.key==='ArrowLeft') lbPrev.click();
+      if(e.key==='ArrowRight') lbNext.click();
+    }
 
+    lbPrev.addEventListener('click', ()=>{
+      const list = filteredList;
+      currIndex = (currIndex - 1 + list.length) % list.length;
+      cycleLightbox(currIndex,list,'left');
+    });
+    lbNext.addEventListener('click', ()=>{
+      const list = filteredList;
+      currIndex = (currIndex + 1) % list.length;
+      cycleLightbox(currIndex,list,'right');
+    });
     lbClose.addEventListener('click', closeLightbox);
-    lbPrev.addEventListener('click', (e)=>{ e.stopPropagation(); showPrev(); });
-    lbNext.addEventListener('click', (e)=>{ e.stopPropagation(); showNext(); });
+    lb.addEventListener('click',(e)=>{ if(e.target===lb) closeLightbox(); });
 
-    // click outside to close
-    lightbox.addEventListener('click', (e)=>{ if(e.target === lightbox) closeLightbox(); });
+    function cycleLightbox(index,list,dir){
+      // Animate old image out then replace
+      const out = lbImageWrap.querySelector('img');
+      if(!out) return openLightbox(index,list);
+      gsap.to(out,{x: dir==='right'? -80:80,opacity:0,duration:0.35,ease:'power2.in',onComplete:()=>{
+        openLightbox(index,list);
+      }});
+    }
+function openLightbox(index, list) {
+  currIndex = index;
+  const item = list[index];
+  lbImageWrap.innerHTML = '';
 
-    // keyboard navigation
-    document.addEventListener('keydown', (e)=>{
-      if(lightbox.classList.contains('open')){
-        if(e.key === 'Escape') closeLightbox();
-        if(e.key === 'ArrowLeft') showPrev();
-        if(e.key === 'ArrowRight') showNext();
-      }
-    });
+  const img = document.createElement('img');
+  img.alt = item.title || 'Image';
+  img.style.maxWidth = '100%';
+  img.style.maxHeight = '80vh';
+  img.style.opacity = '0';
 
-    // accessible focus trap minimal (push focus into close button)
-    lightbox.addEventListener('keydown', (e)=>{
-      if(e.key === 'Tab'){
-        e.preventDefault(); lbClose.focus();
-      }
-    });
+  // Preload and show
+  const loader = document.createElement('div');
+  loader.textContent = 'Loading...';
+  loader.style.color = '#ccc';
+  loader.style.fontSize = '1rem';
+  loader.style.padding = '20px';
+  lbImageWrap.appendChild(loader);
 
-    /* small UX polish: keyboard nav for gallery focus */
-    gallery.addEventListener('keydown', (e)=>{
-      const el = document.activeElement;
-      if(!el || !el.matches('.card-figure')) return;
-      if(e.key === 'ArrowRight'){
-        const next = el.nextElementSibling; if(next) next.focus();
-      }
-      if(e.key === 'ArrowLeft'){
-        const prev = el.previousElementSibling; if(prev) prev.focus();
-      }
-    });
+  // Handle load + error
+  img.onload = () => {
+    lbImageWrap.innerHTML = '';
+    lbImageWrap.appendChild(img);
+    gsap.to(img, { opacity: 1, duration: 0.4, ease: 'power2.out' });
+  };
+  img.onerror = () => {
+    lbImageWrap.innerHTML = '<img src="https://images.unsplash.com/photo-1494475673543-6a6a27143b22?auto=format&fit=crop&w=800&q=80" alt="Fallback" style="max-width:100%;max-height:80vh;opacity:0.9">';
+  };
 
-    // ensure images are responsive (optional: replace with srcset in production)
+  // Begin loading after assigning handlers
+  img.src = item.src;
 
-    /* Helper: basic mobile swipe support for lightbox */
-    (function addSwipe(){
-      let startX = 0, startY=0; const wrap = document.querySelector('.lightbox-img');
-      if(!wrap) return; // not rendered yet
-      wrap.addEventListener('touchstart', (e)=>{ const t = e.touches[0]; startX = t.clientX; startY = t.clientY; });
-      wrap.addEventListener('touchend', (e)=>{
-        const t = e.changedTouches[0]; const dx = t.clientX - startX; const dy = t.clientY - startY;
-        if(Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)){
-          if(dx<0) showNext(); else showPrev();
-        }
+  // Update title/desc
+  lbTitle.textContent = item.title || 'Untitled';
+  lbDesc.textContent = `${item.desc || ''} • ${item.cat || ''}`;
+
+  // Show modal container
+  lb.classList.add('open');
+  lb.setAttribute('aria-hidden', 'false');
+
+  // Animate open
+  gsap.fromTo(
+    '.lightbox-inner',
+    { y: 20, opacity: 0 },
+    { y: 0, opacity: 1, duration: 0.45, ease: 'power3.out' }
+  );
+
+  document.addEventListener('keydown', lbKeyHandler);
+}
+
+function closeLightbox() {
+  lb.classList.remove('open');
+  lb.setAttribute('aria-hidden', 'true');
+  document.removeEventListener('keydown', lbKeyHandler);
+}
+
+function cycleLightbox(index, list, dir) {
+  const out = lbImageWrap.querySelector('img');
+  if (!out) return openLightbox(index, list);
+
+  gsap.to(out, {
+    x: dir === 'right' ? -80 : 80,
+    opacity: 0,
+    duration: 0.35,
+    ease: 'power2.in',
+    onComplete: () => openLightbox(index, list),
+  });
+}
+
+    /* ---------- INIT RENDER ---------- */
+    renderGallery(filteredList);
+
+    /* ---------- accessibility: keyboard on cards ---------- */
+    // already added Enter handler on cards in renderGallery
+
+    /* ---------- touch: basic swipe on lightbox ---------- */
+    let startX = 0; let isTouching = false;
+    lbImageWrap.addEventListener('touchstart', (e)=>{ startX = e.touches[0].clientX; isTouching=true; });
+    lbImageWrap.addEventListener('touchmove', (e)=>{ if(!isTouching) return; const dx = e.touches[0].clientX - startX; lbImageWrap.style.transform = `translateX(${dx}px)`; });
+    lbImageWrap.addEventListener('touchend', (e)=>{ if(!isTouching) return; const dx = (e.changedTouches[0].clientX - startX); lbImageWrap.style.transform=''; isTouching=false; if(dx>80) lbPrev.click(); else if(dx<-80) lbNext.click(); });
+
+    /* ---------- IMAGE ERROR CHECK & fallback ---------- */
+    function checkImageErrors(){
+      document.querySelectorAll('.card-figure img').forEach(img=>{
+        img.onerror = ()=>{
+          // simple placeholder fallback from unsplash source
+          img.onerror = null;
+          img.src = 'https://images.unsplash.com/photo-1512813195386-6cf811ad3542?auto=format&fit=crop&w=1600&q=80';
+        };
       });
-    })();
+    }
 
-    // small entrance animation for header
-    gsap.from('.brand', {y:-8, opacity:0, duration:0.8, ease:'power3.out'});
+    /* ---------- end ---------- */
+  

@@ -3,27 +3,26 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Woow Gallery — Responsive Image Gallery with GSAP</title>
+  <title>Woow Gallery 2.0 — Responsive Image Gallery with GSAP</title>
 
-  <!-- Bootstrap 5 -->
+  <!-- Bootstrap 5 (kept) -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- Bootstrap Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-  <!-- Google Font -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Poppins:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="container py-4">
-    <header class="d-flex justify-content-between align-items-center topbar">
+  <div class="container-woow">
+    <header class="topbar">
       <div>
-        <h1 class="mb-0 brand">Woow<span style="color:#9be7ff;margin-left:6px;font-weight:600">Gallery</span></h1>
-        <p class="text-muted small">A responsive, animated image gallery with filters</p>
+        <h1 class="brand">Woow<span>Gallery</span></h1>
+        <p class="subtitle">Responsive • animated • filters • lightbox — polished with GSAP</p>
       </div>
-      <div class="d-flex gap-2 align-items-center">
-        <button id="shuffleBtn" class="btn btn-sm text-light"> <i class="bi bi-shuffle"></i> Shuffle</button>
+
+      <div class="controls">
+        <button id="shuffleBtn" class="btn-ghost"><i class="bi bi-shuffle"></i> Shuffle</button>
         <div class="dropdown">
-          <button class="btn btn-sm dropdown-toggle text-light" data-bs-toggle="dropdown"> <i class="bi bi-gear"></i> Options</button>
+          <button class="btn-ghost dropdown-toggle" data-bs-toggle="dropdown"><i class="bi bi-gear"></i> Options</button>
           <ul class="dropdown-menu dropdown-menu-end">
             <li><a class="dropdown-item" href="#" id="toggleCaptions">Toggle Captions</a></li>
             <li><a class="dropdown-item" href="#" id="resetFilter">Reset Filters</a></li>
@@ -32,61 +31,54 @@
       </div>
     </header>
 
-    <!-- Categories -->
-    <section class="categories d-flex gap-2 flex-wrap align-items-center">
+    <section class="d-flex align-items-center categories">
       <div class="btn-group" role="group" aria-label="Categories">
-        <button class="btn btn-sm active" data-filter="all">All</button>
-        <button class="btn btn-sm" data-filter="nature">Nature</button>
-        <button class="btn btn-sm" data-filter="architecture">Architecture</button>
-        <button class="btn btn-sm" data-filter="people">People</button>
-        <button class="btn btn-sm" data-filter="abstract">Abstract</button>
+        <button class="pill active" data-filter="all">All</button>
+        <button class="pill" data-filter="nature">Nature</button>
+        <button class="pill" data-filter="architecture">Architecture</button>
+        <button class="pill" data-filter="people">People</button>
+        <button class="pill" data-filter="abstract">Abstract</button>
       </div>
-      <div class="ms-auto filter-count"> <span id="visibleCount">0</span> items</div>
+
+      <div class="ms-3 effect-group">
+        <label class="small text-muted me-2">Effects</label>
+        <button class="pill active" data-effect="none">None</button>
+        <button class="pill" data-effect="bw">B&amp;W</button>
+        <button class="pill" data-effect="warm">Warm</button>
+        <button class="pill" data-effect="cool">Cool</button>
+      </div>
+
+      <div class="filter-count ms-auto small"><span id="visibleCount">0</span> items</div>
     </section>
 
-    <!-- Filters: bonus (simple color/image filters via CSS class) -->
-    <section class="mt-3 d-flex gap-2 align-items-center">
-      <label class=" small mb-0 me-2 text-info">Image effects:</label>
-      <div class="btn-group">
-        <button class="btn btn-sm text-light" data-effect="none">None</button>
-        <button class="btn btn-sm text-light" data-effect="bw">Black & White</button>
-        <button class="btn btn-sm text-light" data-effect="warm">Warm</button>
-        <button class="btn btn-sm text-light" data-effect="cool">Cool</button>
-      </div>
-    </section>
-
-    <!-- Gallery -->
-    <main class="mt-3">
+    <main>
       <div id="gallery" class="gallery-grid" aria-live="polite"></div>
     </main>
 
-    <footer>
-      <small>Made with ❤️ </small>
-    </footer>
+    <footer><small>Made with ❤️ — Woow Gallery 2.0</small></footer>
   </div>
 
   <!-- Lightbox -->
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="lightbox-inner">
-      <div class="lightbox-img shadow-lg">
+      <div class="lightbox-media">
         <button class="nav-btn nav-prev" id="lbPrev" aria-label="Previous"><i class="bi bi-chevron-left fs-4"></i></button>
-        <div id="lbImageWrap" style="width:100%; display:flex; align-items:center; justify-content:center;"></div>
+        <div id="lbImageWrap" style="width:100%;display:flex;align-items:center;justify-content:center;padding:20px"></div>
         <button class="nav-btn nav-next" id="lbNext" aria-label="Next"><i class="bi bi-chevron-right fs-4"></i></button>
       </div>
       <div class="lightbox-info">
         <div>
           <h5 id="lbTitle">Title</h5>
-          <div id="lbDesc" class="small text-muted">Description / category</div>
+          <div id="lbDesc" class="small text-cyan">Description / category</div>
         </div>
         <div class="d-flex gap-2 align-items-center">
-          <button id="lbClose" class="btn btn-sm btn-outline-light"><i class="bi bi-x"></i> </button>
+          <button id="lbClose" class="btn btn-sm btn-outline-light"><i class="bi bi-x"></i></button>
         </div>
       </div>
     </div>
   </div>
 
-
-  <!-- Bootstrap + GSAP + Popper -->
+  <!-- Bootstrap + GSAP -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
   <script src="script.js"></script>
